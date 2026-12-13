@@ -6,6 +6,7 @@ import MainLayout from "../components/common_components/MainLayout";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
 import { Helmet } from "react-helmet-async";
+import { SITE_URL } from "../config/site";
 
 /* ── Theme (matches site-wide palette) ── */
 const C = {
@@ -74,7 +75,7 @@ const TEAM = [
 ];
 
 const VALUES = [
-  { icon: "🎯", title: "Verified First",    desc: "Every listing is manually reviewed. No scams, no fake jobs — just real opportunities from real companies." },
+  { icon: "🎯", title: "Official Sources",  desc: "Every listing links to the official company or government source, so you can confirm the details before you apply. We never ask candidates for money." },
   { icon: "⚡", title: "Always Updated",    desc: "We post new openings daily. Freshers checking us at 9 AM see different opportunities by 6 PM." },
   { icon: "🆓", title: "Free for Everyone", desc: "Zero subscription fees for job seekers. Our platform is and will always be free to use." },
   { icon: "🤝", title: "Fresher-First",     desc: "Unlike traditional portals, we design every feature specifically for 0–3 year experience candidates." },
@@ -155,7 +156,7 @@ useLayoutEffect(() => {
 
       <link
         rel="canonical"
-        href={`${window.location.origin}/about-us`}
+        href={`${SITE_URL}/about-us`}
       />
 
       {/* OpenGraph */}
@@ -176,7 +177,7 @@ useLayoutEffect(() => {
 
       <meta
         property="og:url"
-        content={`${window.location.origin}/about-us`}
+        content={`${SITE_URL}/about-us`}
       />
 
       {/* Twitter */}
@@ -206,12 +207,12 @@ useLayoutEffect(() => {
           description:
             "Daily Job Openings is a fresher-focused job portal providing verified jobs, internships and walk-in opportunities across India.",
 
-          url: `${window.location.origin}/about-us`,
+          url: `${SITE_URL}/about-us`,
 
           publisher: {
             "@type": "Organization",
             name: "Daily Job Openings",
-            url: window.location.origin,
+            url: SITE_URL,
           },
         })}
       </script>

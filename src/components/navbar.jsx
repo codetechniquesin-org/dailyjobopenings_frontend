@@ -36,6 +36,7 @@ const NAV_ITEMS = [
   { label: "Exams", page: "user/view-exams" },
   { label: "Courses", page: "users/view-courses" },
   { label: "Resources", page: "resources" },
+  { label: "Career Guides", page: "guides" },
   {
     label: "Resume Builder",
     page: "resume",

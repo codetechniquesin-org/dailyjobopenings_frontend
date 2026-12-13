@@ -540,14 +540,6 @@ function HeroSection({ query, category, role, location, jobs, loading }) {
                 borderBottom: i < 4 ? "1px solid rgba(255,255,255,0.06)" : "none",
               }}>
                 <span style={{ fontSize: 13, color: "rgba(255,255,255,0.8)", fontWeight: 500 }}>{city}</span>
-                <span style={{
-                  fontSize: 11, fontWeight: 700,
-                  color: ["#a78bfa", "#60a5fa", "#4ade80", "#fbbf24", "#f87171"][i],
-                  background: "rgba(255,255,255,0.06)",
-                  padding: "2px 8px", borderRadius: 20,
-                }}>
-                  {["12.4k", "9.8k", "8.2k", "7.1k", "5.6k"][i]}
-                </span>
               </div>
             ))}
           </div>

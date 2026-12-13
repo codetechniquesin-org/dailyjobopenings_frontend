@@ -5,6 +5,7 @@ import Navbar from "../components/navbar";
 import Footer from "../components/footer";
 import { Helmet } from "react-helmet-async";
 import MainLayout from "../components/common_components/MainLayout";
+import { SITE_URL } from "../config/site";
 
 const C = {
   primary: "#0a2540",
@@ -297,7 +298,7 @@ export default function DisclaimerPage() {
 
       <link
         rel="canonical"
-        href={`${window.location.origin}/disclaimer`}
+        href={`${SITE_URL}/disclaimer-page`}
       />
 
       {/* OpenGraph */}
@@ -318,7 +319,7 @@ export default function DisclaimerPage() {
 
       <meta
         property="og:url"
-        content={`${window.location.origin}/disclaimer`}
+        content={`${SITE_URL}/disclaimer-page`}
       />
 
       {/* Twitter */}
@@ -348,12 +349,12 @@ export default function DisclaimerPage() {
           description:
             "Official Disclaimer page of Daily Job Openings.",
 
-          url: `${window.location.origin}/disclaimer`,
+          url: `${SITE_URL}/disclaimer-page`,
 
           publisher: {
             "@type": "Organization",
             name: "Daily Job Openings",
-            url: window.location.origin,
+            url: SITE_URL,
           },
         })}
       </script>

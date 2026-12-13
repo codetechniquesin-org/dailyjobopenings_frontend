@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import API_BASE_URL from "../../config/api";
+import { SITE_URL } from "../../config/site";
 
 const S = {
   white: "#ffffff",
@@ -290,7 +291,7 @@ function ExamCardItem({ exam, onBookmark }) {
 
         {/* Apply Button */}
         <a
-          href={`${window.location.origin}/user/view-exams/${exam.slug}`}
+          href={`${SITE_URL}/user/view-exams/${exam.slug}`}
           target="_blank"
           rel="noopener noreferrer"
           style={{

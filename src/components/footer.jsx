@@ -69,8 +69,10 @@ function Footer({ bp = {}, gutter = "16px", C = defaultColors }) {
                   maxWidth: 650,
                 }}
               >
-              India's most trusted job portal for freshers & recent graduates.
-              100% verified job postings updated daily.
+              Daily Job Openings collects fresher jobs, internships, walk-in drives and exam
+              notifications from official company and government sources, and publishes
+              practical career guides for students and recent graduates. We never charge
+              candidates for job information. Always apply through the official link.
             </p>
 
             {/* Desktop & Tablet: 3-column links below brand */}
@@ -97,6 +99,23 @@ function Footer({ bp = {}, gutter = "16px", C = defaultColors }) {
                     </a>
                   ))}
                 </div> */}
+
+                <div>
+                  <h6 style={{ fontSize: 12, fontWeight: 700, color: "#fff", marginBottom: 8, marginTop: 0 }}>
+                    Explore
+                  </h6>
+                  {[
+                    ["/guides", "Career Guides"],
+                    ["/walk-in-drive", "Walk-in Drives"],
+                    ["/user/view-exams", "Exams & Notifications"],
+                    ["/resources", "Resources"],
+                    ["/advertise-with-us", "Advertise With Us"],
+                  ].map(([to, label]) => (
+                    <Link key={to} to={to} style={{ display: "block", fontSize: 11.5, color: "#8a9bb5", marginBottom: 4 }}>
+                      {label}
+                    </Link>
+                  ))}
+                </div>
 
                 <div>
                   <h6 style={{ fontSize: 12, fontWeight: 700, color: "#fff", marginBottom: 8, marginTop: 0 }}>
@@ -177,6 +196,22 @@ function Footer({ bp = {}, gutter = "16px", C = defaultColors }) {
                     </a>
                   ))}
                 </div> */}
+
+                <div>
+                  <h6 style={{ fontSize: 12, fontWeight: 700, color: "#fff", marginBottom: 10 }}>
+                    Explore
+                  </h6>
+                  {[
+                    ["/guides", "Career Guides"],
+                    ["/walk-in-drive", "Walk-ins"],
+                    ["/user/view-exams", "Exams"],
+                    ["/resources", "Resources"],
+                  ].map(([to, label]) => (
+                    <Link key={to} to={to} style={{ display: "block", fontSize: 12, color: "#8a9bb5", marginBottom: 6 }}>
+                      {label}
+                    </Link>
+                  ))}
+                </div>
 
                 <div>
                   <h6 style={{ fontSize: 12, fontWeight: 700, color: "#fff", marginBottom: 10 }}>

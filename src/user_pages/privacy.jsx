@@ -6,6 +6,7 @@ import Navbar from "../components/navbar";
 import Footer from "../components/footer";
 import MainLayout from "../components/common_components/MainLayout";
 import { Helmet } from "react-helmet-async";
+import { SITE_URL } from "../config/site";
 
 /* ── Theme ── */
 const C = {
@@ -182,7 +183,7 @@ useLayoutEffect(() => {
 
       <link
         rel="canonical"
-        href={`${window.location.origin}/privacy`}
+        href={`${SITE_URL}/privacy`}
       />
 
       {/* OpenGraph */}
@@ -203,7 +204,7 @@ useLayoutEffect(() => {
 
       <meta
         property="og:url"
-        content={`${window.location.origin}/privacy`}
+        content={`${SITE_URL}/privacy`}
       />
 
       {/* Twitter */}
@@ -233,12 +234,12 @@ useLayoutEffect(() => {
           description:
             "Privacy Policy of Daily Job Openings explaining how user data is collected, stored and protected.",
 
-          url: `${window.location.origin}/privacy`,
+          url: `${SITE_URL}/privacy`,
 
           publisher: {
             "@type": "Organization",
             name: "Daily Job Openings",
-            url: window.location.origin,
+            url: SITE_URL,
           },
         })}
       </script>

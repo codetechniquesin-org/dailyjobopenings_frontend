@@ -3,10 +3,12 @@ import { useParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import axios from "axios";
 import API_BASE_URL from "../config/api";
+import { getPreloaded } from "../config/preload";
 import AlertBar from "../components/alertbar";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
 import MainLayout from "../components/common_components/MainLayout";
+import { SITE_URL } from "../config/site";
 
 /* ─────────────────────────────────────────────
    THEME  (defined once, outside component — never recreated)
@@ -265,26 +267,6 @@ const PREP_TIPS = [
 const WalkInSidebar = () => (
   <div style={{ width: "100%" }}>
 
-    {/* ── Promo Ad ── */}
-    <div style={{
-      background: "linear-gradient(135deg, #0f4c81, #1565c0)",
-      color: "#fff", borderRadius: 12, padding: 20,
-      textAlign: "center", marginBottom: 16,
-    }}>
-      <span style={{ fontSize: 9.5, color: "rgba(255,255,255,.4)", display: "block", marginBottom: 8 }}>Advertisement</span>
-      <div style={{ fontFamily: "'Syne',sans-serif", fontSize: 15, fontWeight: 800, marginBottom: 6 }}>
-        🚀 Crack Your Next Walk-In
-      </div>
-      <p style={{ fontSize: 12, opacity: .85, marginBottom: 14 }}>
-        Mock Interviews + Resume Review — Free for 2026 Batch
-      </p>
-      <a href="#" style={{
-        background: C.gold, color: "#000", padding: "8px 18px",
-        borderRadius: 7, fontWeight: 700, fontSize: 12.5, display: "inline-block",
-      }}>
-        Start Free →
-      </a>
-    </div>
 
     {/* ── Browse by Category ── */}
     <SideWidget title="📂 Browse by Category">
@@ -342,7 +324,6 @@ const WalkInSidebar = () => (
       color: "#fff", borderRadius: 12, padding: 18,
       textAlign: "center", marginBottom: 16,
     }}>
-      <span style={{ fontSize: 9.5, color: "rgba(255,255,255,.35)", display: "block", marginBottom: 8 }}>Advertisement</span>
       <div style={{ fontSize: 32, marginBottom: 6 }}>📱</div>
       <div style={{ fontFamily: "'Syne',sans-serif", fontSize: 14, fontWeight: 800, marginBottom: 6 }}>
         Walk-In Alerts on WhatsApp
@@ -350,7 +331,7 @@ const WalkInSidebar = () => (
       <p style={{ fontSize: 12, opacity: .75, marginBottom: 14 }}>
         Get notified the moment a new drive is posted near you
       </p>
-      <a href="#" style={{
+      <a href="https://whatsapp.com/channel/0029Vb7fjzJK0IBayWJ7mv0I" target="_blank" rel="noopener noreferrer" style={{
         background: "linear-gradient(90deg, #e8472a, #f5a623)",
         color: "#fff", padding: "8px 18px", borderRadius: 7,
         fontWeight: 700, fontSize: 12.5, display: "inline-block",
@@ -415,8 +396,8 @@ export default function WalkInJobDetail() {
   const { isMobile, isTablet, isDesktop, showSidebar, w } = bp;
   const gutter = isMobile ? "14px" : isTablet ? "20px" : "24px";
 
-  const [job,     setJob]     = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [job,     setJob]     = useState(() => getPreloaded("walkin", walkinslug));
+  const [loading, setLoading] = useState(() => !getPreloaded("walkin", walkinslug));
   const [error,   setError]   = useState(null);
 
   /* Scroll to top only when slug changes, not on every render */
@@ -433,7 +414,8 @@ export default function WalkInJobDetail() {
 
     const fetchJob = async () => {
       try {
-        setLoading(true);
+        // Keep showing pre-rendered data (if any) while refreshing from the API.
+        if (!getPreloaded("walkin", walkinslug)) setLoading(true);
         setError(null);
         const res = await axios.get(`${API_BASE_URL}/api/walkins/get-walkin-by-slug/${walkinslug}`);
         if (cancelled) return;
@@ -467,6 +449,10 @@ export default function WalkInJobDetail() {
   /* ── ERROR STATE ── */
   if (error || !job) return (
     <div style={{ fontFamily: "'DM Sans',sans-serif", background: C.light, minHeight: "100vh" }}>
+      <Helmet>
+        <title>This walk-in drive is no longer available | Daily Job Openings</title>
+        <meta name="robots" content="noindex, follow" />
+      </Helmet>
       <AlertBar isMobile={false} C={{ accent: "#ff4d4f" }} />
       <Navbar bp={bp} onMenuOpen={() => {}} />
       <h2 style={{ textAlign: "center", marginTop: 100, color: C.accent }}>{error || "No walk-in data"}</h2>
@@ -487,14 +473,14 @@ export default function WalkInJobDetail() {
           />
           <meta name="keywords"    content={job.tags?.join(", ")} />
           <meta name="robots"      content="index, follow" />
-          <link rel="canonical"    href={`${window.location.origin}/user/walkins/view-walkin/${job.walkinslug}`} />
+          <link rel="canonical"    href={`${SITE_URL}/user/walkins/view-walkin/${job.walkinslug}`} />
 
           {/* OpenGraph */}
           <meta property="og:type"        content="website" />
           <meta property="og:title"       content={`${job.companyName} ${job.walkintitle} Walk-In Drive`} />
           <meta property="og:description" content={`${job.companyName} walk-in drive in ${job.location}. Apply now for ${job.experience || "fresher"} candidates.`} />
           <meta property="og:image"       content={job.companyLogo} />
-          <meta property="og:url"         content={`${window.location.origin}/user/walkins/view-walkin/${job.walkinslug}`} />
+          <meta property="og:url"         content={`${SITE_URL}/user/walkins/view-walkin/${job.walkinslug}`} />
 
           {/* Twitter */}
           <meta name="twitter:card"        content="summary_large_image" />
@@ -531,7 +517,7 @@ export default function WalkInJobDetail() {
               qualifications: Array.isArray(job.qualification) ? job.qualification.join(", ") : job.qualification,
               skills:         Array.isArray(job.skills)        ? job.skills.join(", ")         : "",
               industry: job.roleCategory,
-              url: `${window.location.origin}/user/walkins/view-walkin/${job.walkinslug}`,
+              url: `${SITE_URL}/user/walkins/view-walkin/${job.walkinslug}`,
             })}
           </script>
         </Helmet>
