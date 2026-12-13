@@ -3,6 +3,8 @@ import AlertBar from "../components/alertbar";
 import TopTicker from "../components/topticker";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
+import { Helmet } from "react-helmet-async";
+import { SITE_URL } from "../config/site";
 
 const C = {
   primary:"#0f4c81", accent:"#e8472a", gold:"#f5a623",
@@ -103,6 +105,11 @@ export default function Advertise() {
   return (
     <div style={{ width:"100%", overflowX:"hidden", fontFamily:"'DM Sans',Arial,sans-serif",
       background:C.light, color:C.text, minHeight:"100vh" }}>
+      <Helmet>
+        <title>Advertise With Us | Daily Job Openings</title>
+        <meta name="description" content="Promote your hiring drive, course or brand to students and fresh graduates in India through Daily Job Openings. See advertising options and contact our team." />
+        <link rel="canonical" href={`${SITE_URL}/advertise-with-us`} />
+      </Helmet>
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
         *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
