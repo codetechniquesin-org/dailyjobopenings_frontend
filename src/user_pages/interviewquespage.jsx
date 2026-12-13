@@ -4,6 +4,7 @@ import Footer from "../components/footer";
 import axios from "axios";
 import VITE_API_BASE_URL from "../config/api";
 import MainLayout from "../components/common_components/MainLayout";
+import { SITE_URL } from "../config/site";
 
 /* ─────────────────────────────────────────────
    Constants
@@ -271,11 +272,11 @@ export default function InterviewQuestionsPage() {
           <meta name="description" content="Practice topic-wise interview questions for Python, Java, JavaScript, DSA, System Design, HR and more. Curated for freshers and experienced developers." />
           <meta name="keywords" content="interview questions, coding interview, Java interview, Python interview, DSA questions, HR interview, system design interview" />
           <meta name="robots" content="index, follow" />
-          <link rel="canonical" href={`${window.location.origin}/user/interview-questions`} />
+          <link rel="canonical" href={`${SITE_URL}/users/view-courses`} />
           <meta property="og:type" content="website" />
           <meta property="og:title" content="Interview Questions 2025" />
           <meta property="og:description" content="Topic-wise interview Q&A for freshers and developers. Practice smarter, build confidence." />
-          <meta property="og:url" content={`${window.location.origin}/user/interview-questions`} />
+          <meta property="og:url" content={`${SITE_URL}/users/view-courses`} />
           <meta name="twitter:card" content="summary_large_image" />
           <meta name="twitter:title" content="Interview Questions 2025" />
           <meta name="twitter:description" content="Practice topic-wise interview questions for Python, Java, DSA, System Design and more." />
@@ -284,7 +285,7 @@ export default function InterviewQuestionsPage() {
             "@type": "CollectionPage",
             name: "Interview Questions 2025",
             description: "Topic-wise interview questions for freshers and developers.",
-            url: `${window.location.origin}/user/interview-questions`,
+            url: `${SITE_URL}/users/view-courses`,
             keywords: ["interview questions", "coding interview", "Java", "Python", "DSA", "HR"],
           })}</script>
         </Helmet>

@@ -5,6 +5,7 @@ import Navbar from "../components/navbar";
 import Footer from "../components/footer";
 import { Helmet } from "react-helmet-async";
 import MainLayout from "../components/common_components/MainLayout";
+import { SITE_URL } from "../config/site";
 
 const C = {
   primary: "#0a2540",
@@ -321,7 +322,7 @@ export default function TermsAndConditionsPage() {
 
       <link
         rel="canonical"
-        href={`${window.location.origin}/terms-and-conditions`}
+        href={`${SITE_URL}/terms-and-conditions`}
       />
 
       {/* OpenGraph */}
@@ -342,7 +343,7 @@ export default function TermsAndConditionsPage() {
 
       <meta
         property="og:url"
-        content={`${window.location.origin}/terms-and-conditions`}
+        content={`${SITE_URL}/terms-and-conditions`}
       />
 
       {/* Twitter */}
@@ -372,12 +373,12 @@ export default function TermsAndConditionsPage() {
           description:
             "Official Terms & Conditions page for Daily Job Openings.",
 
-          url: `${window.location.origin}/terms-and-conditions`,
+          url: `${SITE_URL}/terms-and-conditions`,
 
           publisher: {
             "@type": "Organization",
             name: "Daily Job Openings",
-            url: window.location.origin,
+            url: SITE_URL,
           },
         })}
       </script>

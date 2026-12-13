@@ -3,6 +3,7 @@ import { Helmet } from "react-helmet-async";
 import Footer from "../components/footer";
 import MainLayout from "../components/common_components/MainLayout";
 import API_BASE_URL from "../config/api";
+import { SITE_URL } from "../config/site";
 
 const C = {
   primary: "#0a2540",
@@ -176,11 +177,11 @@ export default function ResourcesPage() {
           <meta name="description" content="Download free PDFs, interview notes, coding sheets, aptitude materials and study guides for freshers, developers and job seekers." />
           <meta name="keywords" content="free study materials, PDF notes, interview preparation, DSA notes, Python PDF, Java notes, coding resources" />
           <meta name="robots" content="index, follow" />
-          <link rel="canonical" href={`${window.location.origin}/user/resources`} />
+          <link rel="canonical" href={`${SITE_URL}/resources`} />
           <meta property="og:type" content="website" />
           <meta property="og:title" content="Free Learning Resources 2025" />
           <meta property="og:description" content="Download curated PDFs, notes and guides for freshers, developers and job seekers — completely free." />
-          <meta property="og:url" content={`${window.location.origin}/user/resources`} />
+          <meta property="og:url" content={`${SITE_URL}/resources`} />
           <meta name="twitter:card" content="summary_large_image" />
           <meta name="twitter:title" content="Free Learning Resources 2025" />
           <meta name="twitter:description" content="Free PDFs, interview notes, coding sheets & study guides." />
@@ -189,7 +190,7 @@ export default function ResourcesPage() {
             "@type": "CollectionPage",
             name: "Free Learning Resources 2025",
             description: "Download free PDFs, interview notes, coding sheets and study guides.",
-            url: `${window.location.origin}/user/resources`,
+            url: `${SITE_URL}/resources`,
             keywords: ["free PDFs", "study material", "interview prep", "coding notes", "DSA"],
           })}</script>
         </Helmet>

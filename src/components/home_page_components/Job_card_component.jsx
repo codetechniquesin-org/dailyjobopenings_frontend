@@ -385,19 +385,6 @@ export default function JobCardList({ page = 1, onTotal }) {
     const first = jobs.slice(offset, offset + 8);
     const second = jobs.slice(offset + 8, offset + 13);
     const third = jobs.slice(offset + 13, offset + 15);
-    function InlineAd({ icon, title, sub, btnText, btnColor = S.primary, bg = "linear-gradient(90deg,#e8f4fd,#f0f7ff)", borderColor = "#bdd6f0" }) {
-        return (
-            <div style={{ background: bg, border: `1px solid ${borderColor}`, borderRadius: 10, padding: "13px 16px", display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
-                <span style={{ fontSize: 10, color: "#999", border: "1px solid #ddd", padding: "1px 5px", borderRadius: 3 }}>AD</span>
-                <span style={{ fontSize: 26 }}>{icon}</span>
-                <div style={{ flex: 1, minWidth: 140 }}>
-                    <strong style={{ fontSize: 13.5, display: "block" }}>{title}</strong>
-                    <span style={{ fontSize: 12, color: S.muted }}>{sub}</span>
-                </div>
-                <a href="#" style={{ background: btnColor, color: "#fff", padding: "7px 16px", borderRadius: 7, fontSize: 12.5, fontWeight: 600, textDecoration: "none", whiteSpace: "nowrap" }}>{btnText}</a>
-            </div>
-        );
-    }
 return (
     <>
         {loading ? (
@@ -413,33 +400,12 @@ return (
                     />
                 ))}
 
-                <div style={{ gridColumn: "1 / -1" }}>
-                    <InlineAd
-                        icon="💼"
-                        title="Naukri.com — India's No.1 Job Portal"
-                        sub="Build your resume, get job alerts & apply to 1 crore+ jobs"
-                        btnText="Visit Naukri →"
-                    />
-                </div>
-
                 {second.map(job => (
                     <JobCard
                         key={`${job.contentType}-${job._id || job.id}`}
                         job={job}
                     />
                 ))}
-
-                <div style={{ gridColumn: "1 / -1" }}>
-                    <InlineAd
-                        icon="📚"
-                        title="Coding Ninjas — Crack Product Companies"
-                        sub="Data Structures, System Design, Mock Interviews & Placement Prep"
-                        btnText="Start Free →"
-                        btnColor={S.accent}
-                        bg="linear-gradient(90deg,#fff0f0,#fff5f5)"
-                        borderColor="#fbb"
-                    />
-                </div>
 
                 {third.map(job => (
                     <JobCard

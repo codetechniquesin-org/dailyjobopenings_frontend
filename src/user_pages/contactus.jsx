@@ -6,6 +6,7 @@ import Navbar from "../components/navbar";
 import MainLayout from "../components/common_components/MainLayout";
 import Footer from "../components/footer";
 import { Helmet } from "react-helmet-async";
+import { SITE_URL } from "../config/site";
 
 
 /* ─────────────────────────────────────────────
@@ -253,7 +254,7 @@ useLayoutEffect(() => {
 
       <link
         rel="canonical"
-        href={`${window.location.origin}/contact-us`}
+        href={`${SITE_URL}/contact-us`}
       />
 
       {/* OpenGraph */}
@@ -274,7 +275,7 @@ useLayoutEffect(() => {
 
       <meta
         property="og:url"
-        content={`${window.location.origin}/contact-us`}
+        content={`${SITE_URL}/contact-us`}
       />
 
       {/* Twitter */}
@@ -304,12 +305,12 @@ useLayoutEffect(() => {
           description:
             "Official contact page for Daily Job Openings.",
 
-          url: `${window.location.origin}/contact-us`,
+          url: `${SITE_URL}/contact-us`,
 
           publisher: {
             "@type": "Organization",
             name: "Daily Job Openings",
-            url: window.location.origin,
+            url: SITE_URL,
           },
         })}
       </script>

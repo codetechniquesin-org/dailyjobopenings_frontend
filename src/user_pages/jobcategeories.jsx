@@ -108,12 +108,12 @@ function QuickLink({ label, count }) {
     <a href="#" style={{ display:"flex", alignItems:"center", justifyContent:"space-between",
       padding:"8px 0", borderBottom:`1px solid ${C.border}`, fontSize:13, color:C.text, textDecoration:"none" }}>
       {label}
-      <span style={{ background:C.light, color:C.muted, fontSize:11, padding:"1px 7px", borderRadius:10 }}>{count}</span>
+      <span style={{ color:C.muted, fontSize:12 }}>›</span>
     </a>
   );
 }
 
-const QUICK = [["Software IT","4,200+"],["Work From Home","3,100+"],["Govt Jobs","1,800+"],["MBA Jobs","890+"],["Internships","2,300+"],["Data Analyst","670+"],["Walk-in","340+"],["Non-Engineering","1,200+"]];
+const QUICK = [["Software IT"],["Work From Home"],["Govt Jobs"],["MBA Jobs"],["Internships"],["Data Analyst"],["Walk-in"],["Non-Engineering"]];
 const COMPANIES = [
   { name:"Amazon", bg:"#e8f4fd", color:"#0f4c81", l:"A" },{ name:"TCS", bg:"#f0fff4", color:"#16a34a", l:"T" },
   { name:"Infosys", bg:"#fff0f0", color:"#e8472a", l:"I" },{ name:"Wipro", bg:"#ede9fe", color:"#7c3aed", l:"W" },
@@ -642,13 +642,6 @@ const params = new URLSearchParams(
 
         {/* Sidebar */}
         <div className="sidebar" style={{ width:280, flexShrink:0 }}>
-          {/* Ad */}
-          <div style={{ background:`linear-gradient(135deg,${C.primary},#1565c0)`, color:"#fff", borderRadius:12, padding:20, textAlign:"center", marginBottom:16 }}>
-            <div style={{ fontSize:10, color:"rgba(255,255,255,.4)", marginBottom:8 }}>Advertisement</div>
-            <div style={{ fontWeight:800, fontSize:14, marginBottom:6 }}>🚀 Launch Your Tech Career</div>
-            <p style={{ fontSize:12, opacity:.85, marginBottom:14 }}>GeeksforGeeks Bootcamp – Job Guarantee 2026</p>
-            <a href="#" style={{ background:C.gold, color:"#000", padding:"8px 18px", borderRadius:7, fontWeight:700, fontSize:12.5, display:"inline-block" }}>Join Now →</a>
-          </div>
 
           {/* Quick cats */}
           <div style={{ background:"#fff", borderRadius:12, border:`1px solid ${C.border}`, padding:18, marginBottom:16 }}>
@@ -671,11 +664,10 @@ const params = new URLSearchParams(
 
           {/* WhatsApp */}
           <div style={{ background:"linear-gradient(160deg,#1a1a2e,#16213e)", color:"#fff", borderRadius:12, padding:18, textAlign:"center" }}>
-            <div style={{ fontSize:10, color:"rgba(255,255,255,.35)", marginBottom:8 }}>Advertisement</div>
             <div style={{ fontSize:32, marginBottom:6 }}>📱</div>
             <div style={{ fontWeight:800, fontSize:14, marginBottom:6 }}>Job Alerts on WhatsApp</div>
-            <p style={{ fontSize:12, opacity:.75, marginBottom:14 }}>Join 5L+ freshers getting daily updates</p>
-            <a href="#" style={{ background:"linear-gradient(90deg,#e8472a,#f5a623)", color:"#fff", padding:"8px 18px", borderRadius:7, fontWeight:700, fontSize:12.5, display:"inline-block" }}>Join Free →</a>
+            <p style={{ fontSize:12, opacity:.75, marginBottom:14 }}>Free daily updates on our official WhatsApp channel</p>
+            <a href="https://whatsapp.com/channel/0029Vb7fjzJK0IBayWJ7mv0I" target="_blank" rel="noopener noreferrer" style={{ background:"linear-gradient(90deg,#e8472a,#f5a623)", color:"#fff", padding:"8px 18px", borderRadius:7, fontWeight:700, fontSize:12.5, display:"inline-block" }}>Join Free →</a>
           </div>
         </div>
 

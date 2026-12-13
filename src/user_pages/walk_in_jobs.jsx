@@ -6,6 +6,7 @@ import Navbar from "../components/navbar";
 import Footer from "../components/footer";
 import WalkInJobCard from "../components/walkin_page_components/walkin_job_card";
 import MainLayout from "../components/common_components/MainLayout";
+import { SITE_URL } from "../config/site";
 
 const C = {
   primary: "#0a2540",
@@ -594,7 +595,7 @@ export default function WalkInDrivesPage() {
 
       <link
         rel="canonical"
-        href={`${window.location.origin}/walk-in-drive`}
+        href={`${SITE_URL}/walk-in-drive`}
       />
 
       {/* OpenGraph */}
@@ -615,7 +616,7 @@ export default function WalkInDrivesPage() {
 
       <meta
         property="og:url"
-        content={`${window.location.origin}/walk-in-drive`}
+        content={`${SITE_URL}/walk-in-drive`}
       />
 
       {/* Twitter */}

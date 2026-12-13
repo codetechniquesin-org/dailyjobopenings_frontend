@@ -11,6 +11,7 @@ import JobsByLocation from "../components/home_page_components/job_by_location";
 import ExamCard from "../components/Exam_page_components/Exam_card";
 import ViewExam from "./viewexam";
 import MainLayout from "../components/common_components/MainLayout";
+import { SITE_URL } from "../config/site";
 
 const C = {
   primary: "#0f4c81",
@@ -456,7 +457,7 @@ export default function ExamsPage() {
 
       <link
         rel="canonical"
-        href={`${window.location.origin}/user/view-exams`}
+        href={`${SITE_URL}/user/view-exams`}
       />
 
       {/* OpenGraph */}
@@ -477,7 +478,7 @@ export default function ExamsPage() {
 
       <meta
         property="og:url"
-        content={`${window.location.origin}/user/view-exams`}
+        content={`${SITE_URL}/user/view-exams`}
       />
 
       {/* Twitter */}
@@ -507,7 +508,7 @@ export default function ExamsPage() {
           description:
             "Explore latest government exams, banking exams, SSC, UPSC, railway recruitment and engineering entrance exams.",
 
-          url: `${window.location.origin}/user/view-exams`,
+          url: `${SITE_URL}/user/view-exams`,
 
           keywords: [
             "government exams",
@@ -926,27 +927,20 @@ export default function ExamsPage() {
 
             {/* Right Sidebar — hidden on tablet/mobile */}
             <div className="sidebar-col">
-              {/* Promo Ad */}
-              <div style={{ background: "linear-gradient(135deg,#0f4c81,#1565c0)", color: "#fff", borderRadius: 12, padding: 20, textAlign: "center", marginBottom: 16 }}>
-                <span style={{ fontSize: 10, color: "rgba(255,255,255,.4)", display: "block", marginBottom: 8 }}>Advertisement</span>
-                <h5 style={{ fontSize: 15, fontWeight: 800, marginBottom: 6 }}>🚀 Crack Any Exam Faster</h5>
-                <p style={{ fontSize: 12, opacity: .85, marginBottom: 14 }}>Mock Tests & PYQs by Testbook — Trusted by 2 Crore+ Students</p>
-                <a href="#" style={{ background: S.gold, color: "#000", padding: "8px 18px", borderRadius: 7, fontWeight: 700, fontSize: 12.5, display: "inline-block" }}>Try Free →</a>
-              </div>
               {/* Quick cats */}
-                      <QuickCategories
-                          QuickLink={QuickLink}
-                          C={C}
-                        />
+              <QuickCategories
+                SidebarWidget={SidebarWidget}
+                QuickLink={QuickLink}
+                C={C}
+              />
               <TopCompanies SidebarWidget={SidebarWidget} S={S} />
 
-              {/* WhatsApp Ad */}
+              {/* WhatsApp channel */}
               <div style={{ background: "linear-gradient(160deg,#1a1a2e,#16213e)", color: "#fff", borderRadius: 12, padding: 18, textAlign: "center", marginBottom: 16 }}>
-                <span style={{ fontSize: 10, color: "rgba(255,255,255,.35)", display: "block", marginBottom: 8 }}>Advertisement</span>
                 <div style={{ fontSize: 36, marginBottom: 6 }}>📱</div>
                 <h6 style={{ fontSize: 14, fontWeight: 800, marginBottom: 6 }}>Get Exam Alerts on WhatsApp</h6>
-                <p style={{ fontSize: 12, opacity: .75, marginBottom: 14 }}>Join 5 Lakh+ students getting daily exam updates</p>
-                <a href="https://whatsapp.com/channel/0029Vb7fjzJK0IBayWJ7mv0I" style={{ background: "linear-gradient(90deg,#e8472a,#f5a623)", color: "#fff", padding: "8px 18px", borderRadius: 7, fontWeight: 700, fontSize: 12.5, display: "inline-block" }}>Join Free Group →</a>
+                <p style={{ fontSize: 12, opacity: .75, marginBottom: 14 }}>Free daily updates on our official WhatsApp channel</p>
+                <a href="https://whatsapp.com/channel/0029Vb7fjzJK0IBayWJ7mv0I" target="_blank" rel="noopener noreferrer" style={{ background: "linear-gradient(90deg,#e8472a,#f5a623)", color: "#fff", padding: "8px 18px", borderRadius: 7, fontWeight: 700, fontSize: 12.5, display: "inline-block" }}>Join Free Group →</a>
               </div>
 
               <JobsByLocation SidebarWidget={SidebarWidget} QuickLink={QuickLink} />

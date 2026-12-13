@@ -15,6 +15,8 @@ import WalkInDrivesPage from "./user_pages/walk_in_jobs";
 import CategorySection from "./components/home_page_components/browse_by_categories";
 import MainLayout from "./components/common_components/MainLayout";
 import JobAlertSubscribe from "./components/common_components/job_alert";
+import HomeGuidesSection from "./components/home_page_components/home_guides_section";
+import { SITE_URL } from "./config/site";
 
 const C = {
   primary: "#0f4c81",
@@ -80,19 +82,6 @@ const S = {
 //   new: `1px solid ${S.border}`,
 // };
 
-function AdBanner({ icon, title, sub, btnText, btnColor = "#e8472a", bg = "linear-gradient(90deg,#fff9e6,#fffde7)", borderColor = "#f5a623" }) {
-  return (
-    <div style={{ background: bg, border: `1.5px dashed ${borderColor}`, borderRadius: 10, padding: "10px 16px", display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12, marginBottom: 16 }}>
-      <span style={{ fontSize: 10, color: "#999", border: "1px solid #ddd", padding: "1px 5px", borderRadius: 3 }}>Advertisement</span>
-      <div style={{ width: 42, height: 42, borderRadius: 8, background: `linear-gradient(135deg,${S.gold},${S.accent})`, display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 20, flexShrink: 0 }}>{icon}</div>
-      <div style={{ flex: 1, minWidth: 160 }}>
-        <strong style={{ fontSize: 14, display: "block" }}>{title}</strong>
-        <span style={{ fontSize: 12, color: S.muted }}>{sub}</span>
-      </div>
-      <a href="#" style={{ background: btnColor, color: "#fff", padding: "7px 16px", borderRadius: 7, fontWeight: 600, fontSize: 13, textDecoration: "none", whiteSpace: "nowrap" }}>{btnText}</a>
-    </div>
-  );
-}
 
 // function MetaTag({ icon, label }) {
 //   return (
@@ -271,7 +260,7 @@ const handleSearch = ({
 
         <link
           rel="canonical"
-          href={window.location.origin}
+          href={SITE_URL}
         />
 
         <meta property="og:type" content="website" />
@@ -735,12 +724,6 @@ const handleSearch = ({
             </div>
           </div>
         </section>
-        {/* ── Top Ad ── */}
-        <div className="section-full" style={{ background: S.light }}>
-          <div className="section-inner" style={{ paddingTop: 16, paddingBottom: 0 }}>
-            <AdBanner icon="🎓" title="Upskill & Get Hired Faster — GreatLearning Free Courses" sub="Python, Data Science, Cloud, AI/ML — 100% Free Certifications" btnText="Enroll Free →" />
-          </div>
-        </div>
 
         {/* ── Main Content ── */}
         <div id="jobs" className="section-full" style={{ background: S.light }}>
@@ -794,7 +777,7 @@ const handleSearch = ({
                     <span style={{ width: 4, height: 20, background: S.accent, borderRadius: 3, display: "inline-block" }} />
                     Latest Jobs 2026
                   </h2>
-                  <a href="#" style={{ fontSize: 12.5, color: S.primary, fontWeight: 600 }}>View All →</a>
+                  <a href="/jobs/search" style={{ fontSize: 12.5, color: S.primary, fontWeight: 600 }}>View All →</a>
                 </div>
 
 
@@ -832,14 +815,6 @@ const handleSearch = ({
 
               {/* Sidebar — hidden on tablet/mobile via CSS */}
               <div className="sidebar-col" style={{ width: 280, flexShrink: 0 }}>
-                {/* Sidebar Ad */}
-                <div style={{ background: "linear-gradient(135deg,#0f4c81,#1565c0)", color: "#fff", borderRadius: 12, padding: 20, textAlign: "center", marginBottom: 16 }}>
-                  <span style={{ fontSize: 10, color: "rgba(255,255,255,.4)", display: "block", marginBottom: 8 }}>Advertisement</span>
-                  <h5 className="syne" style={{ fontSize: 15, fontWeight: 800, marginBottom: 6 }}>🚀 Launch Your Tech Career</h5>
-                  <p style={{ fontSize: 12, opacity: .85, marginBottom: 14 }}>Bootcamp by GeeksforGeeks – Job Guarantee for 2026 Batch</p>
-                  <a href="#" style={{ background: S.gold, color: "#000", padding: "8px 18px", borderRadius: 7, fontWeight: 700, fontSize: 12.5, display: "inline-block" }}>Join Now →</a>
-                </div>
-
                 <QuickCategories
                   SidebarWidget={SidebarWidget}
                   QuickLink={QuickLink}
@@ -848,13 +823,12 @@ const handleSearch = ({
 
                 <TopCompanies SidebarWidget={SidebarWidget} S={S} />
 
-                {/* WhatsApp Ad */}
+                {/* WhatsApp channel */}
                 <div style={{ background: "linear-gradient(160deg,#1a1a2e,#16213e)", color: "#fff", borderRadius: 12, padding: 18, textAlign: "center", marginBottom: 16 }}>
-                  <span style={{ fontSize: 10, color: "rgba(255,255,255,.35)", display: "block", marginBottom: 8 }}>Advertisement</span>
                   <div style={{ fontSize: 36, marginBottom: 6 }}>📱</div>
                   <h6 className="syne" style={{ fontSize: 14, fontWeight: 800, marginBottom: 6, color: "#fff" }}>Get Job Alerts on WhatsApp</h6>
-                  <p style={{ fontSize: 12, opacity: .75, marginBottom: 14 }}>Join 5 Lakh+ freshers getting daily updates</p>
-                  <a href="#" style={{ background: "linear-gradient(90deg,#e8472a,#f5a623)", color: "#fff", padding: "8px 18px", borderRadius: 7, fontWeight: 700, fontSize: 12.5, display: "inline-block" }}>Join Free Group →</a>
+                  <p style={{ fontSize: 12, opacity: .75, marginBottom: 14 }}>Free daily updates on our official WhatsApp channel</p>
+                  <a href="https://whatsapp.com/channel/0029Vb7fjzJK0IBayWJ7mv0I" target="_blank" rel="noopener noreferrer" style={{ background: "linear-gradient(90deg,#e8472a,#f5a623)", color: "#fff", padding: "8px 18px", borderRadius: 7, fontWeight: 700, fontSize: 12.5, display: "inline-block" }}>Join Free Group →</a>
                 </div>
 
                 <JobsByLocation
@@ -867,10 +841,10 @@ const handleSearch = ({
           </div>
         </div>
 
-        {/* ── Bottom Ad ── */}
+        {/* ── Career guides + editorial intro (original content) ── */}
         <div className="section-full" style={{ background: S.light }}>
-          <div className="section-inner" style={{ paddingBottom: 20 }}>
-            <AdBanner icon="💰" title="Earn While You Learn — Referral Bonus up to ₹5,000" sub="Refer a friend to CodeTechniques Premium & earn per successful referral" btnText="Learn More →" btnColor={S.green} bg="linear-gradient(90deg,#f0fff4,#e8f5e9)" borderColor="#86efac" />
+          <div className="section-inner" style={{ paddingBottom: 40 }}>
+            <HomeGuidesSection isMobile={isMobile} />
           </div>
         </div>
 

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+
+Sitemap: https://dailyjobopenings.online/sitemap.xml
+Sitemap: https://dailyjobopenings.online/sitemap-guides.xml
